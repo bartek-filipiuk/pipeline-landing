@@ -131,6 +131,12 @@ section{padding:72px 0;border-top:1px solid var(--edge)}
 @media(min-width:1000px){.plain{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .plain div{border-top:2px solid var(--cyan);padding-top:16px}
 .plain p{color:var(--txt-soft);font-size:.96rem}
+.docs{margin-top:44px;border:1px solid var(--edge);border-radius:var(--radius);background:var(--surface);padding:24px}
+.docs>p{color:var(--txt-soft);max-width:var(--measure)}
+.docs ul{list-style:none;display:grid;gap:14px 24px;margin-top:18px}
+@media(min-width:700px){.docs ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.docs li{border-top:1px solid var(--edge);padding-top:12px;color:var(--txt-soft);font-size:.95rem}
+.docs li code{display:inline-block;margin-bottom:4px}
 
 /* films */
 .film{color:var(--txt);text-decoration:none;display:block}
@@ -306,6 +312,16 @@ footer a{color:var(--txt-soft)}
         <div><h3>Plansze i napisy</h3><p>Karty rozdziałów, napisy i plansze z szablonów w Remotion. Szablony obejrzysz w panelu.</p></div>
         <div><h3>START-HERE.md</h3><p>Instrukcja pisana dla agenta. Na czystym Ubuntu agent postawił z niej wszystko sam w około 7 minut.</p></div>
       </div>
+      <div class="docs" id="docs">
+        <h3>Dokumentacja dla agenta</h3>
+        <p>W paczce jest katalog <code>docs/agent</code> z krótkimi instrukcjami. Są pisane tak, żeby agent szybko trafił we właściwe miejsce w kodzie, zanim zacznie coś zmieniać. Tu jest tylko spis, treść znajdziesz w zipie.</p>
+        <ul>
+          <li><code>codemap.md</code><br>Gdzie co jest: każdy krok joba, render, grafiki, API i panel.</li>
+          <li><code>swap-transcription.md</code><br>Jak podmienić AssemblyAI na Whispera albo inną usługę i jak zmienić język.</li>
+          <li><code>add-graphic-template.md</code><br>Jak dodać własny szablon grafiki i sprawdzić go w panelu.</li>
+          <li><code>brand-music-youtube.md</code><br>Znak wodny, kolory, muzyka w tle i podpięcie kanału YouTube.</li>
+        </ul>
+      </div>
     </div>
   </section>
 
@@ -324,7 +340,7 @@ footer a{color:var(--txt-soft)}
           <span class="tag">płatne, wymienne</span>
           <h3>Transkrypcja: dlaczego AssemblyAI</h3>
           <p>Pipeline tnie film po słowach, więc potrzebuje transkrypcji z czasem początku i końca każdego słowa. AssemblyAI daje to od razu, dobrze radzi sobie z polskim i rozróżnia osoby mówiące. Płacisz za godzinę nagrania, nowe konto dostaje darmowy kredyt.</p>
-          <p>Wolisz Whispera albo inną usługę? Całość przechodzi przez jedną funkcję: <code>transcribe()</code> w <code>pipeline/layers/_assemblyai.py</code>. Poproś agenta, żeby napisał ją od nowa i oddał listę słów z czasami w tym samym formacie. Tam też zmienisz język, teraz ustawiony na polski.</p>
+          <p>Wolisz Whispera albo inną usługę? Całość przechodzi przez jedną funkcję: <code>transcribe()</code> w <code>pipeline/layers/_assemblyai.py</code>. Poproś agenta, żeby napisał ją od nowa i oddał listę słów z czasami w tym samym formacie. Tam też zmienisz język, teraz ustawiony na polski. Krok po kroku opisuje to <code>docs/agent/swap-transcription.md</code> w paczce.</p>
         </div>
       </div>
     </div>
