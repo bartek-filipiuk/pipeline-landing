@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Video Pipeline: montaż filmów agentem AI, lokalnie</title>
-<meta name="description" content="Darmowa paczka: lokalny pipeline, którym montuję filmy na kanale. Wrzucasz nagranie, agent AI planuje montaż, pipeline tnie, renderuje i sprawdza film. Projekt eksperymentalny, do użytku lokalnego.">
+<meta name="description" content="Darmowa paczka: pipeline, którym montuję filmy na swoim kanale. Wrzucasz nagranie, agent AI pisze plan montażu, a pipeline tnie, renderuje i sprawdza film. Projekt eksperymentalny, tylko do użytku lokalnego.">
 <link rel="canonical" href="https://pipeline.devince.dev/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://pipeline.devince.dev/">
 <meta property="og:title" content="Video Pipeline: montaż filmów agentem AI, lokalnie">
-<meta property="og:description" content="Wrzucasz nagranie, agent planuje montaż, pipeline tnie, renderuje i sprawdza film. Darmowa paczka, projekt eksperymentalny.">
+<meta property="og:description" content="Wrzucasz nagranie, agent pisze plan montażu, pipeline tnie i renderuje film. Darmowa paczka, projekt eksperymentalny.">
 <meta property="og:image" content="https://pipeline.devince.dev/img/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -21,30 +21,34 @@
   --txt:#EFECE4; --txt-soft:#B1ACA0; --txt-dim:#948E81;
   --cyan:#22D3EE; --cyan-deep:#0EA5C0; --cyan-ink:#06222A; --warn:#FFC24B; --ok:#5FD68C; --no:#E8745A;
   --sans:'Chivo',ui-sans-serif,system-ui,sans-serif; --mono:'Chivo Mono',ui-monospace,monospace;
-  --gut:20px;
+  --gut:20px; --gap:20px; --radius:14px; --measure:44em;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 body{font-family:var(--sans);font-size:17px;line-height:1.6;color:var(--txt);background:var(--bg);-webkit-font-smoothing:antialiased}
-img{max-width:100%;height:auto;display:block}
+img,video{max-width:100%;height:auto;display:block}
 a{color:var(--cyan)}
+code{font-family:var(--mono);font-size:.88em;background:var(--bg-2);border:1px solid var(--edge);border-radius:6px;padding:.05em .4em;color:var(--txt);overflow-wrap:anywhere}
 ::selection{background:var(--cyan);color:var(--cyan-ink)}
 :focus-visible{outline:3px solid var(--cyan);outline-offset:3px;border-radius:4px}
 .skip{position:absolute;left:12px;top:-60px;z-index:100;background:var(--cyan);color:var(--cyan-ink);font-weight:700;padding:.6em 1em;border-radius:8px;text-decoration:none}
 .skip:focus{top:12px}
+/* one container width for every block; only running text keeps a reading measure */
 .wrap{max-width:1120px;margin:0 auto;padding:0 var(--gut)}
 @media(min-width:768px){:root{--gut:32px}}
 .mono{font-family:var(--mono);font-size:.8rem;letter-spacing:.02em}
 .kicker{color:var(--cyan);text-transform:uppercase;letter-spacing:.08em;margin-bottom:14px}
 h1,h2,h3{font-weight:800;line-height:1.06;letter-spacing:-.025em}
 h1{font-size:clamp(2.4rem,5.4vw,3.7rem);font-weight:900}
+h1 .hl{display:block;color:var(--cyan)}
 h2{font-size:clamp(1.85rem,4vw,2.8rem);margin-bottom:.5em}
-h3{font-size:1.12rem;letter-spacing:-.01em;margin-bottom:.35em}
-.hl{color:var(--cyan)}
-.lead{font-size:clamp(1.05rem,1.8vw,1.18rem);color:var(--txt-soft);max-width:40em}
+h3{font-size:1.12rem;letter-spacing:-.01em;margin-bottom:.4em}
+p+p{margin-top:.8em}
+.lead{font-size:clamp(1.05rem,1.8vw,1.18rem);color:var(--txt-soft);max-width:var(--measure)}
 section{padding:72px 0;border-top:1px solid var(--edge)}
 @media(min-width:960px){section{padding:96px 0}}
+.block{margin-top:36px}
 
 /* buttons */
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;background:var(--cyan);color:var(--cyan-ink);text-decoration:none;font-weight:800;font-size:1.05rem;padding:.9em 1.6em;border-radius:10px;box-shadow:0 3px 0 var(--cyan-deep);transition:transform .15s ease,box-shadow .15s ease}
@@ -54,92 +58,92 @@ section{padding:72px 0;border-top:1px solid var(--edge)}
 .fine{font-size:.88rem;color:var(--txt-dim);margin-top:12px}
 
 /* top bar */
-.top{position:sticky;top:0;z-index:40;background:rgba(19,22,28,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--edge)}
+.top{position:sticky;top:0;z-index:40;background:var(--bg);border-bottom:1px solid var(--edge)}
 .top-in{display:flex;align-items:center;gap:24px;height:64px}
 .brand{display:flex;align-items:center;gap:10px;color:var(--txt);text-decoration:none;font-weight:800;letter-spacing:-.01em;margin-right:auto;min-height:44px}
 .brand small{font-family:var(--mono);font-weight:400;font-size:.75rem;color:var(--txt-dim)}
 .topnav{display:none;gap:26px}
 .topnav a{color:var(--txt-soft);text-decoration:none;font-size:.95rem;padding:10px 0}
 .topnav a:hover{color:var(--txt)}
-@media(min-width:860px){.topnav{display:flex}}
+@media(min-width:900px){.topnav{display:flex}}
 
 /* hero */
 .hero{padding:56px 0 64px}
 .hero-grid{display:grid;gap:44px}
-@media(min-width:960px){.hero-grid{grid-template-columns:1fr 1fr;align-items:center;gap:56px}.hero{padding:88px 0 96px}}
-.sub{font-size:clamp(1.1rem,2.1vw,1.3rem);color:var(--txt-soft);margin:22px 0 30px;max-width:30em}
-.exp{margin-top:28px;border:1px solid rgba(255,194,75,.35);background:rgba(255,194,75,.07);border-radius:12px;padding:14px 16px;font-size:.95rem;color:var(--txt-soft);max-width:34em}
+@media(min-width:960px){.hero-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:var(--gap)}.hero-grid>div:first-child{padding-right:36px}.hero{padding:88px 0 80px}}
+.sub{font-size:clamp(1.1rem,2.1vw,1.3rem);color:var(--txt-soft);margin:22px 0 30px}
+.exp{margin-top:28px;border:1px solid rgba(255,194,75,.35);background:rgba(255,194,75,.07);border-radius:12px;padding:14px 16px;font-size:.95rem;color:var(--txt-soft)}
 .exp strong{color:var(--warn)}
 
 /* terminal */
-.term{background:var(--bg-2);border:1px solid var(--edge);border-radius:14px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.35)}
-.term-bar{display:flex;gap:7px;padding:12px 14px;border-bottom:1px solid var(--edge)}
+.term{background:var(--bg-2);border:1px solid var(--edge);border-radius:var(--radius);overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.term-bar{display:flex;gap:7px;padding:12px 24px;border-bottom:1px solid var(--edge)}
 .term-bar i{width:11px;height:11px;border-radius:50%;background:var(--edge)}
-.term-body{padding:18px 18px 20px;font-family:var(--mono);font-size:.86rem;line-height:1.7;color:var(--txt-soft)}
+.term-body{padding:20px 24px 22px;font-family:var(--mono);font-size:.86rem;line-height:1.7;color:var(--txt-soft)}
 .term-body .you{color:var(--txt)}
 .term-body .ok{color:var(--ok)}
 .term-body .dim{color:var(--txt-dim)}
-.track{display:flex;flex-wrap:wrap;gap:8px;padding:16px 18px;border-top:1px solid var(--edge);background:var(--surface)}
+.track{display:flex;flex-wrap:wrap;gap:8px;padding:16px 24px;border-top:1px solid var(--edge);background:var(--surface)}
 .chip{font-family:var(--mono);font-size:.74rem;border:1px solid var(--edge);border-radius:999px;padding:5px 11px;color:var(--txt-soft)}
 .chip.done{border-color:rgba(34,211,238,.45);color:var(--cyan)}
 .chip.done::before{content:"✓ "}
 
-/* steps */
-.steps{display:grid;gap:18px;margin-top:36px;counter-reset:s}
-@media(min-width:860px){.steps{grid-template-columns:repeat(3,1fr)}}
-.step{background:var(--surface);border:1px solid var(--edge);border-radius:14px;padding:24px}
-.step::before{counter-increment:s;content:"0" counter(s);display:block;font-family:var(--mono);color:var(--cyan);font-size:.85rem;margin-bottom:12px}
-.step p{color:var(--txt-soft);font-size:.98rem}
-.prompt{margin-top:28px;background:var(--bg-2);border:1px solid var(--edge);border-left:3px solid var(--cyan);border-radius:10px;padding:16px 18px;font-family:var(--mono);font-size:.84rem;color:var(--txt);max-width:52em}
-.prompt-label{display:block;color:var(--txt-dim);margin-bottom:8px}
+/* film */
+.film-main{padding-top:0;border-top:0}
+.player{border:1px solid var(--edge);border-radius:var(--radius);overflow:hidden;background:#000}
+.player video{width:100%;aspect-ratio:16/9}
+.player-cap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;margin-top:14px;font-size:.92rem;color:var(--txt-dim)}
+.player-cap b{color:var(--txt);font-weight:700}
 
-/* contents */
-.grid{display:grid;gap:18px;margin-top:36px}
+/* shared boxes: all full container width */
+.grid{display:grid;gap:var(--gap)}
 @media(min-width:700px){.grid{grid-template-columns:repeat(2,1fr)}}
-@media(min-width:1000px){.grid{grid-template-columns:repeat(3,1fr)}}
-.card{border:1px solid var(--edge);border-radius:14px;padding:22px;background:linear-gradient(180deg,var(--surface),var(--bg-2))}
-.card p{color:var(--txt-soft);font-size:.96rem}
+@media(min-width:1000px){.grid.three{grid-template-columns:repeat(3,1fr)}.grid.four{grid-template-columns:repeat(4,1fr)}}
+.card{border:1px solid var(--edge);border-radius:var(--radius);padding:24px;background:var(--surface)}
+.card p,.card li{color:var(--txt-soft);font-size:.97rem}
+.num{display:block;font-family:var(--mono);color:var(--cyan);font-size:.85rem;margin-bottom:12px}
+.prompt{background:var(--bg-2);border:1px solid var(--edge);border-left:3px solid var(--cyan);border-radius:var(--radius);padding:18px 20px;font-family:var(--mono);font-size:.86rem;color:var(--txt)}
+.prompt-label{display:block;color:var(--txt-dim);margin-bottom:8px}
+.split{display:grid;gap:var(--gap)}
+@media(min-width:700px){.split{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.tag{display:inline-block;font-family:var(--mono);font-size:.72rem;border:1px solid var(--edge);border-radius:999px;padding:3px 10px;color:var(--txt-dim);margin-bottom:12px}
+.tag.opt{border-color:rgba(255,194,75,.45);color:var(--warn)}
 
 /* films */
-.films{display:grid;gap:18px;margin-top:36px}
-@media(min-width:700px){.films{grid-template-columns:repeat(2,1fr)}}
-@media(min-width:1000px){.films{grid-template-columns:repeat(4,1fr)}}
 .film{color:var(--txt);text-decoration:none;display:block}
 .film img{border-radius:10px;border:1px solid var(--edge);aspect-ratio:16/9;object-fit:cover;width:100%;transition:transform .2s ease,border-color .2s ease}
 .film:hover img{transform:translateY(-3px);border-color:var(--cyan)}
 .film span{display:block;margin-top:10px;font-weight:700;font-size:.95rem;line-height:1.35}
 
-/* fit */
-.fit{display:grid;gap:18px;margin-top:36px}
-@media(min-width:860px){.fit{grid-template-columns:1fr 1fr}}
+/* fit lists */
 .fit ul{list-style:none;display:grid;gap:12px;margin-top:14px}
-.fit li{padding-left:28px;position:relative;color:var(--txt-soft)}
+.fit li{padding-left:28px;position:relative}
 .fit .yes li::before{content:"✓";position:absolute;left:0;color:var(--ok);font-weight:800}
 .fit .no li::before{content:"✕";position:absolute;left:0;color:var(--no);font-weight:800}
 
 /* costs */
-.costs{margin-top:32px;border:1px solid var(--edge);border-radius:14px;overflow:hidden;max-width:820px}
-.cost{display:grid;grid-template-columns:1fr auto;gap:16px;padding:16px 20px;border-top:1px solid var(--edge)}
+.costs{border:1px solid var(--edge);border-radius:var(--radius);overflow:hidden}
+.cost{display:grid;grid-template-columns:1fr auto;gap:16px;padding:16px 22px;border-top:1px solid var(--edge);background:var(--surface)}
 .cost:first-child{border-top:0}
 .cost b{font-weight:700}
 .cost span{color:var(--txt-soft);font-size:.95rem;display:block}
 .cost em{font-style:normal;font-family:var(--mono);color:var(--cyan);white-space:nowrap;align-self:center}
 
 /* faq */
-.faq{margin-top:28px;max-width:820px}
-.faq details{border-top:1px solid var(--edge);padding:6px 0}
+.faq details{border-top:1px solid var(--edge);padding:4px 0}
 .faq details:last-child{border-bottom:1px solid var(--edge)}
 .faq summary{cursor:pointer;font-weight:700;padding:14px 0;list-style:none;display:flex;justify-content:space-between;gap:16px;min-height:44px;align-items:center}
 .faq summary::-webkit-details-marker{display:none}
 .faq summary::after{content:"+";color:var(--cyan);font-family:var(--mono);font-size:1.2rem}
 .faq details[open] summary::after{content:"−"}
-.faq p{color:var(--txt-soft);padding:0 0 16px;max-width:44em}
+.faq p{color:var(--txt-soft);padding:0 0 16px;max-width:var(--measure)}
 
 /* final */
 .final{text-align:center}
 .final .lead{margin:0 auto 30px}
-footer{border-top:1px solid var(--edge);padding:32px 0 44px;color:var(--txt-dim);font-size:.9rem}
-footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center}
+footer{border-top:1px solid var(--edge);padding:24px 0 36px;color:var(--txt-dim);font-size:.9rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:0 24px;align-items:center}
+footer a,footer span{display:inline-flex;align-items:center;min-height:44px}
 footer a{color:var(--txt-soft)}
 </style>
 </head>
@@ -153,9 +157,10 @@ footer a{color:var(--txt-soft)}
       Video Pipeline <small>· devince</small>
     </a>
     <nav class="topnav" aria-label="Sekcje">
+      <a href="#film">Film</a>
       <a href="#jak">Jak to działa</a>
       <a href="#paczka">Co w paczce</a>
-      <a href="#dla-kogo">Dla kogo</a>
+      <a href="#koszty">Koszty</a>
       <a href="#faq">FAQ</a>
     </nav>
     <a class="btn btn-sm" href="https://apps.devince.dev/video-pipeline">Pobierz za darmo</a>
@@ -166,14 +171,14 @@ footer a{color:var(--txt-soft)}
   <div class="hero">
     <div class="wrap hero-grid">
       <div>
-        <p class="mono kicker">Darmowa paczka · kod + instrukcja dla agenta</p>
-        <h1>Montaż filmów agentem AI. <span class="hl" style="display:block">Na Twoim komputerze.</span></h1>
-        <p class="sub">Wrzucasz nagranie. Twój agent planuje montaż, a pipeline tnie, renderuje i sprawdza gotowy film. Tym samym kodem montuję filmy na swoim kanale.</p>
+        <p class="mono kicker">Darmowa paczka: kod i instrukcja dla agenta</p>
+        <h1>Montaż filmów agentem AI. <span class="hl">Na Twoim komputerze.</span></h1>
+        <p class="sub">Wrzucasz nagranie. Agent pisze plan montażu, pipeline według niego tnie i renderuje film, a na koniec sprawdza gotowy plik. Tym kodem montuję filmy na swoim kanale.</p>
         <a class="btn" href="https://apps.devince.dev/video-pipeline">Pobierz paczkę za darmo</a>
-        <p class="fine">Za e-mail, z potwierdzeniem w mailu. Newsletter tylko wtedy, gdy go zaznaczysz.</p>
-        <p class="exp"><strong>Projekt eksperymentalny, na razie tylko do użytku lokalnego.</strong> Odpalasz go u siebie, na localhost. Nie wystawiaj go do sieci ani na serwer: API nie ma logowania. Bez wsparcia i bez obietnicy aktualizacji, rzeczy mogą się psuć.</p>
+        <p class="fine">Podajesz e-mail i potwierdzasz go w wiadomości. Newsletter dostajesz tylko wtedy, gdy go zaznaczysz.</p>
+        <p class="exp"><strong>Projekt eksperymentalny, na razie tylko do użytku lokalnego.</strong> Uruchamiasz go na swoim komputerze i nie wystawiasz do sieci, bo API nie ma logowania. Nie daję wsparcia ani aktualizacji. Coś może nie działać.</p>
       </div>
-      <div class="term" role="img" aria-label="Przykładowa sesja agenta: instalacja pipeline'u i etapy montażu od synchronizacji do weryfikacji">
+      <div class="term" role="img" aria-label="Przykładowa rozmowa z agentem: instalacja pipeline'u, a potem plan montażu czekający na akceptację">
         <div class="term-bar" aria-hidden="true"><i></i><i></i><i></i></div>
         <div class="term-body" aria-hidden="true">
           <div class="you">&gt; Przeczytaj START-HERE.md i postaw ten projekt lokalnie.</div>
@@ -184,7 +189,7 @@ footer a{color:var(--txt-soft)}
           <br>
           <div class="you">&gt; Zmontuj nagranie z auta, bez shortów.</div>
           <div><span class="ok">✓</span> plan: 8 rozdziałów, cold open, 2 plansze</div>
-          <div><span class="dim">… raport: co zobaczy widz, czekam na Twoje OK</span></div>
+          <div><span class="dim">… raport gotowy, czekam na Twoje OK</span></div>
         </div>
         <div class="track" aria-hidden="true">
           <span class="chip done">sync</span><span class="chip done">transkrypcja</span><span class="chip done">plan</span><span class="chip done">bramka</span><span class="chip">render</span><span class="chip">weryfikacja</span>
@@ -193,31 +198,81 @@ footer a{color:var(--txt-soft)}
     </div>
   </div>
 
+  <section id="film" class="film-main">
+    <div class="wrap">
+      <div class="player">
+        <video controls preload="metadata" playsinline poster="img/pipeline-flow-poster.jpg" width="1920" height="1080">
+          <source src="video/pipeline-flow.mp4" type="video/mp4">
+          <a href="video/pipeline-flow.mp4">Pobierz animację (MP4)</a>
+        </video>
+      </div>
+      <p class="player-cap"><span><b>Jak powstaje film w pipeline'ie</b> · animacja, 1:53</span><span>Pokazuje mój cały proces. Import z iPhone'a robię osobnym narzędziem, którego nie ma w paczce. U Ciebie wskazujesz plik z dysku.</span></p>
+    </div>
+  </section>
+
   <section id="jak">
     <div class="wrap">
       <p class="mono kicker">Jak to działa</p>
-      <h2>Trzy kroki, z czego dwa robi agent</h2>
-      <div class="steps">
-        <div class="step"><h3>Daj paczkę agentowi</h3><p>Rozpakowujesz zip, otwierasz folder w Claude Code, Codexie albo innym agencie i wklejasz jedno polecenie. Agent sam instaluje narzędzia, pyta Cię o klucz do transkrypcji i puszcza testy.</p></div>
-        <div class="step"><h3>Wrzuć nagranie</h3><p>Z telefonu, z OBS, albo oba naraz. Pipeline synchronizuje kamerę z ekranem, robi transkrypcję i znajduje ciszę do wycięcia.</p></div>
-        <div class="step"><h3>Zatwierdź plan, odbierz film</h3><p>Agent pisze plan montażu, a raport pokazuje, co zobaczy widz: każde cięcie i każde urwane zdanie. Po Twoim OK pipeline renderuje film i sam sprawdza gotowy plik.</p></div>
+      <h2>Ty nagrywasz i zatwierdzasz. Resztę robi agent z pipeline'em</h2>
+      <div class="grid three block">
+        <div class="card"><span class="num">01</span><h3>Daj paczkę agentowi</h3><p>Rozpakuj zip i otwórz folder w Claude Code, Codexie albo innym agencie. Wklej polecenie z ramki niżej. Agent zainstaluje brakujące narzędzia, zapyta o klucz do transkrypcji i uruchomi testy.</p></div>
+        <div class="card"><span class="num">02</span><h3>Wrzuć nagranie</h3><p>Może być z telefonu, z OBS albo jedno i drugie naraz. Pipeline zgrywa kamerę z ekranem po dźwięku i robi transkrypcję. Przy okazji znajduje ciszę do wycięcia.</p></div>
+        <div class="card"><span class="num">03</span><h3>Zatwierdź plan i odbierz film</h3><p>Agent pisze plan montażu. Raport pokazuje, co zobaczy widz, łącznie z miejscami, gdzie cięcie urywa zdanie. Po Twoim OK pipeline renderuje film i sam sprawdza gotowy plik.</p></div>
       </div>
-      <p class="prompt"><span class="prompt-label">Polecenie do wklejenia (jest też w README paczki):</span>Przeczytaj START-HERE.md i postaw ten projekt lokalnie. Brakujące narzędzia instaluj sam, pytaj mnie tylko o klucze API, hasło sudo i to, co START-HERE.md każe ustalić ze mną. Skończ, gdy testy są zielone, a UI otwiera się na http://localhost:3939. Potem powiedz mi, jak zmontować pierwsze nagranie.</p>
+      <p class="prompt block"><span class="prompt-label">Polecenie do wklejenia (jest też w README paczki):</span>Przeczytaj START-HERE.md i postaw ten projekt lokalnie. Brakujące narzędzia instaluj sam, pytaj mnie tylko o klucze API, hasło sudo i to, co START-HERE.md każe ustalić ze mną. Skończ, gdy testy są zielone, a UI otwiera się na http://localhost:3939. Potem powiedz mi, jak zmontować pierwsze nagranie.</p>
     </div>
   </section>
 
   <section id="paczka">
     <div class="wrap">
       <p class="mono kicker">Co jest w paczce</p>
-      <h2>Cały pipeline, nie demo</h2>
-      <p class="lead">To ten sam kod, którym montuję swoje filmy, bez moich danych i ustawień.</p>
-      <div class="grid">
-        <div class="card"><h3>Pipeline montażu</h3><p>Synchronizacja kamery i ekranu, transkrypcja, cięcie ciszy, rozdziały z kartami, obraz w obrazie, Twoja muzyka wyciszana pod głosem. Render w ffmpeg i Remotion.</p></div>
-        <div class="card"><h3>Panel w przeglądarce</h3><p>Joby, panel montażu ze wszystkimi szwami do odsłuchania, kalendarz publikacji i nagrywanie lektora z promptera.</p></div>
-        <div class="card"><h3>Skille dla agenta</h3><p>Plan filmu, pionowe shorty 9:16 i publikacja na YouTube. Agent wie, kiedy użyć którego efektu i czego nie robić.</p></div>
-        <div class="card"><h3>Bramki jakości</h3><p>Raport „co zobaczy widz” przed renderem, Twoja akceptacja i automatyczna weryfikacja gotowego pliku, m.in. głośność i synchron obrazu z dźwiękiem.</p></div>
-        <div class="card"><h3>Grafiki i plansze</h3><p>Karty rozdziałów, napisy, plansze z szablonów. Opcjonalnie efekty z EffectCraft: karta 3D, lupa, napis za głową.</p></div>
-        <div class="card"><h3>START-HERE.md</h3><p>Instrukcja pisana dla agenta, nie dla człowieka. Sprawdzona na czystym Ubuntu: agent postawił całość sam, w około 7 minut.</p></div>
+      <h2>Ten sam kod, którego używam</h2>
+      <p class="lead">Bez moich danych i ustawień. Działa na Linuxie i na Windowsie przez WSL2.</p>
+      <div class="grid three block">
+        <div class="card"><h3>Pipeline montażu</h3><p>Zgrywa kamerę z ekranem i wycina ciszę, sprawdzając ją w tekście i w samym dźwięku. Składa rozdziały z kartami, obraz w obrazie i Twoją muzykę, którą ścisza pod głosem. Renderuje przez ffmpeg i Remotion.</p></div>
+        <div class="card"><h3>Panel w przeglądarce</h3><p>Lista jobów i panel montażu, w którym odsłuchasz każde łączenie. Do tego kalendarz publikacji i nagrywanie lektora z promptera.</p></div>
+        <div class="card"><h3>Skille dla agenta</h3><p>Instrukcje do planu filmu, pionowych shortów 9:16, kierunku graficznego i publikacji na YouTube. Agent wie z nich, kiedy użyć danego efektu, a kiedy go nie używać.</p></div>
+        <div class="card"><h3>Kontrola przed renderem i po nim</h3><p>Przed renderem dostajesz raport „co zobaczy widz” i to Ty dajesz zgodę. Po renderze pipeline mierzy gotowy plik, między innymi głośność i synchron obrazu z dźwiękiem.</p></div>
+        <div class="card"><h3>Plansze i napisy</h3><p>Karty rozdziałów, napisy i plansze z szablonów, zrobione w Remotion. Szablony obejrzysz w panelu, zanim agent ich użyje.</p></div>
+        <div class="card"><h3>START-HERE.md</h3><p>Instrukcja pisana dla agenta. Sprawdziłem ją na czystym Ubuntu: agent postawił wszystko sam w około 7 minut.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="effectcraft">
+    <div class="wrap">
+      <p class="mono kicker">EffectCraft</p>
+      <h2>Czy pipeline używa EffectCrafta? Tak, ale nie musi</h2>
+      <div class="split block">
+        <div class="card">
+          <span class="tag opt">opcjonalny dodatek</span>
+          <h3>Co to jest i do czego służy</h3>
+          <p>EffectCraft to darmowy program open source do animacji w stylu After Effects, napisany w Rust. Pipeline robi nim sześć efektów: kartę 3D, reflektor, marker, lupę, ekran 3D i napis za głową mówiącego.</p>
+        </div>
+        <div class="card">
+          <span class="tag">jak go dodać</span>
+          <h3>Nie ma go w zipie</h3>
+          <p>Instaluje go skrypt <code>scripts/install_effectcraft.sh</code> (tylko Linux x86_64, przypięta wersja 0.10.0). Bez niego pipeline działa normalnie, a plansze, karty rozdziałów i napisy robi Remotion. Gdy plan sięgnie po efekt z EffectCrafta, a programu nie ma, pipeline powie, żeby go doinstalować.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="transkrypcja">
+    <div class="wrap">
+      <p class="mono kicker">Transkrypcja</p>
+      <h2>Dlaczego AssemblyAI i jak to zmienić</h2>
+      <div class="split block">
+        <div class="card">
+          <h3>Dlaczego AssemblyAI</h3>
+          <p>Pipeline tnie film po słowach. Potrzebuje więc transkrypcji, w której każde słowo ma czas początku i końca. AssemblyAI daje to od razu, dobrze radzi sobie z polskim i rozróżnia osoby mówiące, dlatego go używam.</p>
+          <p>Płacisz za godzinę nagrania, a nowe konto dostaje darmowy kredyt na start. Czasem gubi ciche fragmenty mowy. Dlatego pipeline nie ufa samemu tekstowi i szuka ciszy bezpośrednio w dźwięku.</p>
+        </div>
+        <div class="card">
+          <h3>Wolisz Whispera albo inną usługę?</h3>
+          <p>Cała transkrypcja przechodzi przez jedną funkcję: <code>transcribe()</code> w pliku <code>pipeline/layers/_assemblyai.py</code>. Oddaje listę słów z czasami w milisekundach, a reszta pipeline'u korzysta już tylko z tej listy.</p>
+          <p>Poproś agenta, żeby napisał tę funkcję od nowa dla innej usługi albo modelu lokalnego i zostawił ten sam format wyniku. W tym samym pliku zmienisz też język, który teraz jest ustawiony na polski.</p>
+        </div>
       </div>
     </div>
   </section>
@@ -225,8 +280,8 @@ footer a{color:var(--txt-soft)}
   <section id="filmy">
     <div class="wrap">
       <p class="mono kicker">Zmontowane tym pipeline'em</p>
-      <h2>Zobacz, co z niego wychodzi</h2>
-      <div class="films">
+      <h2>Filmy z mojego kanału</h2>
+      <div class="grid four block">
         <a class="film" href="https://youtu.be/fTaNpJPArVE"><img src="img/fTaNpJPArVE.jpg" alt="" width="640" height="360" loading="lazy"><span>Ten film zmontował Claude Code. Ja tylko powiedziałem, jak</span></a>
         <a class="film" href="https://youtu.be/AyCDyb1KVHk"><img src="img/AyCDyb1KVHk.jpg" alt="" width="640" height="360" loading="lazy"><span>Opus 5.5 vs GPT-6: jedna gra, dwa podejścia, jeden werdykt</span></a>
         <a class="film" href="https://youtu.be/0Kgtz8bU-co"><img src="img/0Kgtz8bU-co.jpg" alt="" width="640" height="360" loading="lazy"><span>AI znajduje podatności RCE w kodzie i robi to TANIO</span></a>
@@ -238,19 +293,19 @@ footer a{color:var(--txt-soft)}
   <section id="dla-kogo">
     <div class="wrap">
       <p class="mono kicker">Czy to dla Ciebie</p>
-      <h2>Uczciwie, zanim pobierzesz</h2>
-      <div class="fit">
-        <div class="card yes"><h3>Tak, jeśli:</h3><ul>
+      <h2>Sprawdź, zanim pobierzesz</h2>
+      <div class="split fit block">
+        <div class="card yes"><h3>Pasuje, jeśli:</h3><ul>
           <li>masz Linuxa albo Windowsa z WSL2,</li>
-          <li>pracujesz z agentem AI w terminalu (Claude Code, Codex i podobne),</li>
-          <li>nagrywasz po polsku: gadająca głowa, nagranie ekranu albo oba naraz,</li>
-          <li>nie boisz się zajrzeć do kodu, gdy coś nie zadziała.</li>
+          <li>pracujesz z agentem AI w terminalu, na przykład z Claude Code albo Codexem,</li>
+          <li>nagrywasz po polsku: siebie do kamery, ekran albo jedno i drugie,</li>
+          <li>umiesz zajrzeć do kodu, gdy coś nie zadziała.</li>
         </ul></div>
-        <div class="card no"><h3>Raczej nie, jeśli:</h3><ul>
-          <li>szukasz klikanego edytora w stylu Premiere albo CapCuta,</li>
-          <li>masz tylko Maca: tam pipeline nie był testowany,</li>
-          <li>potrzebujesz wsparcia, gwarancji albo aktualizacji,</li>
-          <li>chcesz to postawić na serwerze dla zespołu: to narzędzie tylko do użytku lokalnego.</li>
+        <div class="card no"><h3>Nie pasuje, jeśli:</h3><ul>
+          <li>szukasz edytora do klikania w stylu Premiere albo CapCuta,</li>
+          <li>masz tylko Maca, bo tam pipeline nie był testowany,</li>
+          <li>potrzebujesz wsparcia albo aktualizacji,</li>
+          <li>chcesz go postawić na serwerze dla zespołu. To narzędzie tylko do użytku lokalnego.</li>
         </ul></div>
       </div>
     </div>
@@ -260,12 +315,13 @@ footer a{color:var(--txt-soft)}
     <div class="wrap">
       <p class="mono kicker">Koszty</p>
       <h2>Pipeline jest darmowy. Transkrypcja nie</h2>
-      <div class="costs">
+      <div class="costs block">
         <div class="cost"><div><b>Pipeline</b><span>Kod na licencji MIT.</span></div><em>0 zł</em></div>
-        <div class="cost"><div><b>Transkrypcja AssemblyAI</b><span>Płatna za godzinę nagrania. Nowe konto dostaje darmowy kredyt na start.</span></div><em>za godzinę</em></div>
+        <div class="cost"><div><b>Transkrypcja AssemblyAI</b><span>Płatna za godzinę nagrania, nowe konto ma darmowy kredyt. Możesz ją podmienić, opis wyżej.</span></div><em>za godzinę</em></div>
         <div class="cost"><div><b>Agent AI</b><span>Twoja subskrypcja Claude Code, Codexa albo innego agenta.</span></div><em>masz już</em></div>
-        <div class="cost"><div><b>Remotion</b><span>Darmowy dla osób prywatnych i firm do 3 osób. Większe firmy potrzebują licencji Remotion.</span></div><em>0 zł</em></div>
-        <div class="cost"><div><b>Karta graficzna</b><span>Opcjonalna. Bez NVIDII wszystko renderuje się na procesorze, tylko wolniej.</span></div><em>opcja</em></div>
+        <div class="cost"><div><b>Remotion</b><span>Darmowy dla osób prywatnych i firm do 3 osób. Większa firma potrzebuje licencji Remotion.</span></div><em>0 zł</em></div>
+        <div class="cost"><div><b>EffectCraft</b><span>Darmowy i open source, instalujesz go tylko wtedy, gdy chcesz jego efektów.</span></div><em>0 zł</em></div>
+        <div class="cost"><div><b>Karta graficzna</b><span>Nie jest potrzebna. Bez karty NVIDIA wszystko renderuje się na procesorze, tylko wolniej.</span></div><em>opcja</em></div>
       </div>
     </div>
   </section>
@@ -274,13 +330,13 @@ footer a{color:var(--txt-soft)}
     <div class="wrap">
       <p class="mono kicker">FAQ</p>
       <h2>Pytania</h2>
-      <div class="faq">
-        <details><summary>Dlaczego tylko do użytku lokalnego?</summary><p>Bo to eksperyment. API pipeline'u nie ma logowania i przyjmuje ścieżki do plików na dysku, więc działa tylko na localhost i odrzuca żądania z innych stron. Nie wystawiaj go do sieci, nie stawiaj na serwerze i nie przekierowuj portów.</p></details>
-        <details><summary>Czy muszę mieć Claude Code?</summary><p>Nie. START-HERE.md jest napisany dla dowolnego agenta, który umie czytać pliki i uruchamiać komendy. Claude Code sam ładuje skille montażowe, inne agenty czytają je jako zwykłe pliki.</p></details>
-        <details><summary>Co wychodzi z mojego komputera?</summary><p>Audio nagrania idzie do AssemblyAI na transkrypcję. Opcjonalnie: miniatury przez Replicate i upload na YouTube, który agent robi dopiero po Twojej wyraźnej zgodzie. Montaż i render dzieją się u Ciebie.</p></details>
-        <details><summary>Czy działa z nagraniami po angielsku?</summary><p>Transkrypcja jest ustawiona na polski, tak samo raporty i komendy głosowe w nagraniu. Język zmienia się w jednym miejscu w kodzie, ale reszta nie była sprawdzana po angielsku.</p></details>
-        <details><summary>Będą aktualizacje?</summary><p>Paczka to zrzut stanu z dnia wydania, bez obietnicy aktualizacji i bez wsparcia. Jeśli wyjdzie nowa wersja, znajdziesz ją na tej stronie.</p></details>
-        <details><summary>Zapisuję się na newsletter?</summary><p>Nie. Odbiór paczki wymaga tylko potwierdzenia adresu. Newsletter to osobny checkbox w formularzu i dostajesz go tylko wtedy, gdy go zaznaczysz.</p></details>
+      <div class="faq block">
+        <details><summary>Dlaczego tylko do użytku lokalnego?</summary><p>To eksperyment. API pipeline'u nie ma logowania i przyjmuje ścieżki do plików na dysku. Dlatego odpowiada tylko na localhost i odrzuca żądania z innych stron. Nie wystawiaj go do sieci i nie stawiaj na serwerze.</p></details>
+        <details><summary>Czy muszę mieć Claude Code?</summary><p>Nie. START-HERE.md jest napisany dla każdego agenta, który umie czytać pliki i uruchamiać komendy. Claude Code sam ładuje skille montażowe, inny agent przeczyta je jak zwykłe pliki.</p></details>
+        <details><summary>Co wysyłam poza swój komputer?</summary><p>Dźwięk nagrania idzie do AssemblyAI na transkrypcję. Do tego, jeśli zechcesz: miniatury przez Replicate i upload na YouTube, który agent robi dopiero po Twojej wyraźnej zgodzie. Montaż i render dzieją się u Ciebie.</p></details>
+        <details><summary>Czy działa z nagraniami po angielsku?</summary><p>Transkrypcja jest ustawiona na polski. Raporty i komendy głosowe w nagraniu też są po polsku. Język zmienisz w jednym miejscu, ale całości po angielsku nie sprawdzałem.</p></details>
+        <details><summary>Będą aktualizacje?</summary><p>Paczka to stan kodu z dnia wydania. Nie obiecuję aktualizacji ani wsparcia. Jeśli wyjdzie nowa wersja, znajdziesz ją na tej stronie.</p></details>
+        <details><summary>Czy zapisuję się na newsletter?</summary><p>Nie. Żeby odebrać paczkę, potwierdzasz tylko adres. Newsletter to osobne pole w formularzu i dostajesz go wyłącznie wtedy, gdy je zaznaczysz.</p></details>
       </div>
     </div>
   </section>
@@ -288,7 +344,7 @@ footer a{color:var(--txt-soft)}
   <section class="final">
     <div class="wrap">
       <h2>Zmontuj pierwsze nagranie agentem</h2>
-      <p class="lead">Kod, instrukcja dla agenta i skille montażowe w jednym zipie.</p>
+      <p class="lead">W zipie jest kod i skille montażowe, a do tego instrukcja, z której agent sam stawia projekt.</p>
       <a class="btn" href="https://apps.devince.dev/video-pipeline">Pobierz paczkę za darmo</a>
       <p class="fine">Projekt eksperymentalny, tylko do użytku lokalnego.</p>
     </div>
