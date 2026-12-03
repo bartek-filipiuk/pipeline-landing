@@ -143,6 +143,12 @@ section{padding:72px 0;border-top:1px solid var(--edge)}
 .film img{border-radius:10px;border:1px solid var(--edge);aspect-ratio:16/9;object-fit:cover;width:100%;transition:transform .2s ease,border-color .2s ease}
 .film:hover img{transform:translateY(-3px);border-color:var(--cyan)}
 .film span{display:block;margin-top:10px;font-weight:700;font-size:.95rem;line-height:1.35}
+.tut-media{position:relative;display:block}
+.tut-media img{display:block}
+.tut-media b{position:absolute;inset:0;margin:auto;width:56px;height:56px;border-radius:50%;background:rgba(19,22,28,.78);border:1px solid var(--cyan);color:var(--cyan);display:grid;place-items:center;font-size:1.1rem;padding-left:4px;transition:background .2s ease}
+.tut:hover .tut-media b{background:var(--cyan);color:var(--bg)}
+.tut iframe{display:block;width:100%;aspect-ratio:16/9;border:1px solid var(--edge);border-radius:10px;background:#000}
+.lead-sm{margin-top:12px;max-width:68ch;color:var(--txt-soft)}
 .film small{display:block;margin-top:4px;font-family:var(--mono);font-size:.74rem;color:var(--txt-dim)}
 
 /* fit lists */
@@ -195,6 +201,7 @@ footer a{color:var(--txt-soft)}
     <nav class="topnav" aria-label="Sekcje">
       <a href="#film">Film</a>
       <a href="#jak">Jak to działa</a>
+      <a href="#tutorial">Tutorial</a>
       <a href="#paczka">Co w paczce</a>
       <a href="#koszty">Koszty</a>
       <a href="#faq">FAQ</a>
@@ -233,7 +240,7 @@ footer a{color:var(--txt-soft)}
       <p class="exp"><strong>Projekt eksperymentalny, na razie tylko do użytku lokalnego.</strong> Uruchamiasz go na swoim komputerze i nie wystawiasz do sieci, bo API nie ma logowania. Nie daję wsparcia ani aktualizacji. Coś może nie działać.</p>
     </div>
     <div class="wrap">
-      <p class="facts mono"><span>Licencja MIT</span><span>Linux i Windows (WSL2)</span><span>agent stawia całość w ok. 7 minut na czystym Ubuntu</span><span>wydanie: 3.12.2026</span></p>
+      <p class="facts mono"><span>Licencja MIT</span><span>Linux i Windows (WSL2)</span><span>agent stawia całość w niecałe 8 minut na czystym Ubuntu</span><span>wydanie: 3.12.2026</span></p>
     </div>
   </div>
 
@@ -274,6 +281,22 @@ footer a{color:var(--txt-soft)}
     </div>
   </section>
 
+  <section id="tutorial">
+    <div class="wrap">
+      <p class="mono kicker">Tutorial, 6 części, 7:38</p>
+      <h2>Od zipa do gotowego filmu, krok po kroku</h2>
+      <p class="lead-sm">Nagrane na czystym Ubuntu. W terminalu widać prawdziwą sesję Claude Code, a w panelu prawdziwy job z nagrania z kamery. Film ładuje się z YouTube dopiero po kliknięciu.</p>
+      <div class="grid three block">
+        <a class="film tut" href="https://youtu.be/922d1QV_vaA" data-yt="922d1QV_vaA" aria-label="1. Instalacja z agentem, 1:34 (odtwórz)"><span class="tut-media"><img src="img/tut-01-instalacja.jpg" alt="" width="640" height="360" loading="lazy"><b aria-hidden="true">▶</b></span><span>1. Instalacja z agentem</span><small>1:34</small></a>
+        <a class="film tut" href="https://youtu.be/t8TYiUyiA3o" data-yt="t8TYiUyiA3o" aria-label="2. Pierwszy job, 0:59 (odtwórz)"><span class="tut-media"><img src="img/tut-02-pierwszy-job.jpg" alt="" width="640" height="360" loading="lazy"><b aria-hidden="true">▶</b></span><span>2. Pierwszy job</span><small>0:59</small></a>
+        <a class="film tut" href="https://youtu.be/EuUKCtJMSSc" data-yt="EuUKCtJMSSc" aria-label="3. Plan montażu, 1:20 (odtwórz)"><span class="tut-media"><img src="img/tut-03-plan-montazu.jpg" alt="" width="640" height="360" loading="lazy"><b aria-hidden="true">▶</b></span><span>3. Plan montażu</span><small>1:20</small></a>
+        <a class="film tut" href="https://youtu.be/c-hdR2bOUuo" data-yt="c-hdR2bOUuo" aria-label="4. Montaż i szwy, 1:14 (odtwórz)"><span class="tut-media"><img src="img/tut-04-montaz-szwy.jpg" alt="" width="640" height="360" loading="lazy"><b aria-hidden="true">▶</b></span><span>4. Montaż i szwy</span><small>1:14</small></a>
+        <a class="film tut" href="https://youtu.be/hNky552RpoY" data-yt="hNky552RpoY" aria-label="5. Gotowy film, 0:48 (odtwórz)"><span class="tut-media"><img src="img/tut-05-gotowy-film.jpg" alt="" width="640" height="360" loading="lazy"><b aria-hidden="true">▶</b></span><span>5. Gotowy film</span><small>0:48</small></a>
+        <a class="film tut" href="https://youtu.be/2zJYOPtPUVA" data-yt="2zJYOPtPUVA" aria-label="6. Dodatki, 1:03 (odtwórz)"><span class="tut-media"><img src="img/tut-06-dodatki.jpg" alt="" width="640" height="360" loading="lazy"><b aria-hidden="true">▶</b></span><span>6. Dodatki</span><small>1:03</small></a>
+      </div>
+    </div>
+  </section>
+
   <section id="filmy" class="alt">
     <div class="wrap">
       <p class="mono kicker">Zmontowane tym pipeline'em</p>
@@ -310,7 +333,7 @@ footer a{color:var(--txt-soft)}
         <div><h3>Pipeline montażu</h3><p>Zgrywa kamerę z ekranem i wycina ciszę, sprawdzając ją w tekście i w samym dźwięku. Składa rozdziały, obraz w obrazie i Twoją muzykę. Renderuje przez ffmpeg i Remotion.</p></div>
         <div><h3>Skille dla agenta</h3><p>Instrukcje do planu filmu, pionowych shortów 9:16, kierunku graficznego i publikacji na YouTube.</p></div>
         <div><h3>Plansze i napisy</h3><p>Karty rozdziałów, napisy i plansze z szablonów w Remotion. Szablony obejrzysz w panelu.</p></div>
-        <div><h3>START-HERE.md</h3><p>Instrukcja pisana dla agenta. Na czystym Ubuntu agent postawił z niej wszystko sam w około 7 minut.</p></div>
+        <div><h3>START-HERE.md</h3><p>Instrukcja pisana dla agenta. Na czystym Ubuntu agent postawił z niej wszystko w niecałe 8 minut. Sam wkleiłem tylko jedno polecenie z sudo.</p></div>
       </div>
       <div class="docs" id="docs">
         <h3>Dokumentacja dla agenta</h3>
@@ -418,5 +441,20 @@ footer a{color:var(--txt-soft)}
     <span>Ta strona nie używa ciasteczek.</span>
   </div>
 </footer>
+<script>
+// click-to-load: nothing is requested from YouTube until the visitor presses play
+document.querySelectorAll('[data-yt]').forEach(function (a) {
+  a.addEventListener('click', function (e) {
+    e.preventDefault();
+    var f = document.createElement('iframe');
+    f.src = 'https://www.youtube-nocookie.com/embed/' + a.dataset.yt + '?autoplay=1&rel=0';
+    f.title = a.querySelector('span:not(.tut-media)').textContent;
+    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    f.allowFullscreen = true;
+    a.querySelector('.tut-media').replaceWith(f);
+    a.removeAttribute('href');
+  }, { once: true });
+});
+</script>
 </body>
 </html>
