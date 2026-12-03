@@ -258,12 +258,12 @@ footer a{color:var(--txt-soft)}
       <p class="mono kicker">Jak to działa</p>
       <h2>Ty nagrywasz i zatwierdzasz. Resztę robi agent i pipeline</h2>
       <div class="grid three block">
-        <div class="card"><span class="num">01</span><h3>Daj paczkę agentowi</h3><p>Rozpakuj zip i otwórz folder w Claude Code, Codexie albo innym agencie. Wklej polecenie z ramki niżej. Agent zainstaluje brakujące narzędzia, zapyta o klucz do transkrypcji i uruchomi testy.</p></div>
+        <div class="card"><span class="num">01</span><h3>Daj paczkę agentowi</h3><p>Rozpakuj zip i otwórz folder w Claude Code, Codexie albo innym agencie. Wklej polecenie z ramki niżej. Agent zainstaluje brakujące narzędzia i uruchomi testy. Pakiety systemowe instalujesz sam jednym poleceniem, które agent przygotuje, a klucz do transkrypcji wpisujesz do pliku .env.</p></div>
         <div class="card"><span class="num">02</span><h3>Wrzuć nagranie</h3><p>Może być z telefonu, z OBS albo jedno i drugie naraz. Pipeline zgrywa kamerę z ekranem po dźwięku i robi transkrypcję. Przy okazji znajduje ciszę do wycięcia.</p></div>
         <div class="card"><span class="num">03</span><h3>Zatwierdź plan i odbierz film</h3><p>Agent pisze plan montażu. Raport pokazuje, co zobaczy widz, łącznie z miejscami, gdzie cięcie urywa zdanie. Po Twoim OK pipeline renderuje film i sam sprawdza gotowy plik.</p></div>
       </div>
       <div class="split block">
-        <div class="prompt"><span class="prompt-label">Polecenie do wklejenia (kliknij, żeby zaznaczyć całość):</span><span class="prompt-text">Przeczytaj START-HERE.md i postaw ten projekt lokalnie. Brakujące narzędzia instaluj sam, pytaj mnie tylko o klucze API, hasło sudo i to, co START-HERE.md każe ustalić ze mną. Skończ, gdy testy są zielone, a UI otwiera się na http://localhost:3939. Potem powiedz mi, jak zmontować pierwsze nagranie.</span></div>
+        <div class="prompt"><span class="prompt-label">Polecenie do wklejenia (kliknij, żeby zaznaczyć całość):</span><span class="prompt-text">Przeczytaj START-HERE.md i postaw ten projekt lokalnie. Brakujące narzędzia instaluj sam, pytaj mnie tylko o klucze API i to, co START-HERE.md każe ustalić ze mną. Polecenie z sudo daj mi do uruchomienia w moim terminalu. Skończ, gdy testy są zielone, a UI otwiera się na http://localhost:3939. Potem powiedz mi, jak zmontować pierwsze nagranie.</span></div>
         <div class="anim">
           <video controls preload="none" playsinline poster="img/pipeline-flow-poster.jpg" width="1920" height="1080" aria-label="Animacja: cały proces od nagrania do publikacji">
             <source src="video/pipeline-flow.mp4" type="video/mp4">
