@@ -233,7 +233,7 @@ footer a{color:var(--txt-soft)}
       <p class="exp"><strong>Projekt eksperymentalny, na razie tylko do użytku lokalnego.</strong> Uruchamiasz go na swoim komputerze i nie wystawiasz do sieci, bo API nie ma logowania. Nie daję wsparcia ani aktualizacji. Coś może nie działać.</p>
     </div>
     <div class="wrap">
-      <p class="facts mono"><span>Licencja MIT</span><span>Linux i Windows (WSL2)</span><span>agent stawia całość w ok. 7 minut na czystym Ubuntu</span><span>wydanie: 2.12.2026</span></p>
+      <p class="facts mono"><span>Licencja MIT</span><span>Linux i Windows (WSL2)</span><span>agent stawia całość w ok. 7 minut na czystym Ubuntu</span><span>wydanie: 3.12.2026</span></p>
     </div>
   </div>
 
@@ -268,7 +268,7 @@ footer a{color:var(--txt-soft)}
           <video controls preload="none" playsinline poster="img/pipeline-flow-poster.jpg" width="1920" height="1080" aria-label="Animacja: cały proces od nagrania do publikacji">
             <source src="video/pipeline-flow.mp4" type="video/mp4">
           </video>
-          <p>Cały proces w 2 minuty, jako animacja. Import z iPhone'a robię osobnym narzędziem, którego nie ma w paczce. U Ciebie wskazujesz plik z dysku.</p>
+          <p>Cały proces w 2 minuty, jako animacja. Import z iPhone'a robię osobnym narzędziem, którego nie ma w paczce. U Ciebie wskazujesz plik z dysku, a jak go tam przenieść, opisuje NAGRYWANIE.md w paczce.</p>
         </div>
       </div>
     </div>
@@ -389,10 +389,11 @@ footer a{color:var(--txt-soft)}
       <div class="faq block">
         <details><summary>Dlaczego tylko do użytku lokalnego?</summary><p>To eksperyment. API pipeline'u nie ma logowania i przyjmuje ścieżki do plików na dysku. Dlatego odpowiada tylko na localhost i odrzuca żądania z innych stron. Nie wystawiaj go do sieci i nie stawiaj na serwerze.</p></details>
         <details><summary>Czy muszę mieć Claude Code?</summary><p>Nie. START-HERE.md jest napisany dla każdego agenta, który umie czytać pliki i uruchamiać komendy. Claude Code sam ładuje skille montażowe, inny agent przeczyta je jak zwykłe pliki.</p></details>
+        <details><summary>Nagrywam telefonem i OBS. Jak to podać?</summary><p>Job przyjmuje nagranie z kamery i opcjonalnie nagranie ekranu. Pipeline zgrywa je po dźwięku, więc w OBS zostaw włączony mikrofon, a telefon ustaw na 30 klatek na sekundę. Pliki przenosisz sam: kablem, AirDropem albo LocalSendem, byle w oryginale. Ustawienia i pułapki (np. Zdjęcia iCloud) są w pliku NAGRYWANIE.md w paczce.</p></details>
         <details><summary>Co wysyłam poza swój komputer?</summary><p>Dźwięk nagrania idzie do AssemblyAI na transkrypcję. Do tego, jeśli zechcesz: miniatury przez Replicate i upload na YouTube, który agent robi dopiero po Twojej wyraźnej zgodzie. Montaż i render dzieją się u Ciebie.</p></details>
         <details><summary>Czy kod jest na GitHubie?</summary><p>Nie. Paczka to zip z kodem na licencji MIT, który pobierasz z tej strony. Możesz go zmieniać i używać po swojemu.</p></details>
         <details><summary>Czy działa z nagraniami po angielsku?</summary><p>Transkrypcja jest ustawiona na polski. Raporty i komendy głosowe w nagraniu też są po polsku. Język zmienisz w jednym miejscu, ale całości po angielsku nie sprawdzałem.</p></details>
-        <details><summary>Będą aktualizacje?</summary><p>Paczka to stan kodu z 2 grudnia 2026. Nie obiecuję aktualizacji ani wsparcia. Jeśli wyjdzie nowa wersja, znajdziesz ją na tej stronie.</p></details>
+        <details><summary>Będą aktualizacje?</summary><p>Paczka to stan kodu z 3 grudnia 2026. Nie obiecuję aktualizacji ani wsparcia. Jeśli wyjdzie nowa wersja, znajdziesz ją na tej stronie.</p></details>
         <details><summary>Czy zapisuję się na newsletter?</summary><p>Nie. Żeby odebrać paczkę, potwierdzasz tylko adres. Newsletter to osobne pole w formularzu i dostajesz go wyłącznie wtedy, gdy je zaznaczysz.</p></details>
       </div>
     </div>
